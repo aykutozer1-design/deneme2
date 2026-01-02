@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Tavla Ligi</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;padding:20px}
+.card{background:#fff;padding:15px;margin-bottom:20px;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:#eee}
+</style>
+</head>
+<body>
+
+<h2>Tavla Ligi</h2>
+
+<div class="card">
+<h3>Maç Gir</h3>
+Kazanan:
+<select id="winner"></select>
+Kaybeden:
+<select id="loser"></select>
+<button onclick="addMatch()">Kaydet</button>
+</div>
+
+<div class="card">
+<h3>Lig Tablosu</h3>
+<table>
+<thead>
+<tr><th>Oyuncu</th><th>O</th><th>G</th><th>M</th></tr>
+</thead>
+<tbody id="league"></tbody>
+</table>
+</div>
+
+<script>
+const players = ["Aykut","Eser","Gongo","Arap","Omer","Cihan"];
+let matches = [];
+
+const winner = document.getElementById("winner");
+const loser = document.getElementById("loser");
+const league = document.getElementById("league");
+
+function renderSelects(){
+ winner.innerHTML = players.map(p=>`<option>${p}</option>`).join("");
+ loser.innerHTML = winner.innerHTML;
+}
+
+function addMatch(){
+ const w = winner.value;
+ const l = loser.value;
+ if(w===l){ alert("Aynı kişi olamaz"); return; }
+ matches.push({w,l});
+ renderTable();
+}
+
+function renderTable(){
+ let stats = {};
+ players.forEach(p=>stats[p]={O:0,G:0,M:0});
+ matches.forEach(m=>{
+  stats[m.w].G++; stats[m.l].M++;
+  stats[m.w].O++; stats[m.l].O++;
+ });
+
+ league.innerHTML = players.map(p=>`
+  <tr>
+   <td>${p}</td>
+   <td>${stats[p].O}</td>
+   <td>${stats[p].G}</td>
+   <td>${stats[p].M}</td>
+  </tr>
+ `).join("");
+}
+
+renderSelects();
+renderTable();
+</script>
+
+</body>
+</html>
